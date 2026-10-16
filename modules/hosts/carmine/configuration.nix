@@ -259,6 +259,31 @@
       user = "mediapc";
       group = "mediapc";
       openFirewall = true;
+
+      # Radeon 780M (HawkPoint) via VA-API. Codec lists match `vainfo` output.
+      hardwareAcceleration = {
+        enable = true;
+        type = "vaapi";
+        device = "/dev/dri/renderD128";
+      };
+      transcoding = {
+        enableHardwareEncoding = true;
+        hardwareDecodingCodecs = {
+          h264 = true;
+          hevc = true;
+          hevc10bit = true;
+          vp9 = true;
+          av1 = true;
+        };
+        hardwareEncodingCodecs = {
+          hevc = true;
+          av1 = true;
+        };
+      };
+      # Without this, the settings above are ignored because encoding.xml
+      # already exists. Transcoding changes made in the web UI will be
+      # overwritten on service restart (a backup is kept).
+      forceEncodingConfig = true;
     };
 
     services.sonarr = {
