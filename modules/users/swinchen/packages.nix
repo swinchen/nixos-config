@@ -1,4 +1,5 @@
 { ... }: {
+  # Terminal / CLI tools: installed wherever swinchen exists.
   flake.homeModules.swinchen-packages = { pkgs, ... }: {
     home.packages = with pkgs; [
       fastfetch
@@ -7,16 +8,23 @@
       bluetui
       bluetuith
       rustup
-      librewolf
       rsync
+      imagemagick
+      python3
+      tuios
+    ];
+  };
+
+  # Graphical apps: only on hosts importing nixosModules.swinchen-desktop.
+  flake.homeModules.swinchen-desktop-packages = { pkgs, ... }: {
+    home.packages = with pkgs; [
+      librewolf
       evince
       xournalpp
       pinta
-      imagemagick
       heroic
       brave
       flameshot
-      python3
       lapce
       # protonmail-bridge-gui  # TODO: broken upstream (breakpad build failure)
       thunderbird
@@ -24,7 +32,6 @@
       teams-for-linux
       godot
       pavucontrol
-      tuios
     ];
   };
 }

@@ -1,4 +1,4 @@
-{ inputs, ... }: {
+{ ... }: {
   flake.nixosModules.carmineConfiguration = { config, pkgs, ... }: {
 
     imports = [
@@ -16,11 +16,6 @@
     services.xserver.enable = true;
     services.displayManager.gdm.enable = true;
     services.desktopManager.gnome.enable = true;
-
-    # ── System Packages ───────────────────────────────────────────────────
-    environment.systemPackages = with pkgs; [
-      inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
 
     # ── Media Services ────────────────────────────────────────────────────
     users.groups.mediapc = { };

@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
   # Everything every host gets.
-  flake.nixosModules.common = { ... }: {
+  flake.nixosModules.common = { pkgs, ... }: {
     imports = [
       self.nixosModules.boot
       self.nixosModules.locale
@@ -9,10 +9,16 @@
       self.nixosModules.networking
       self.nixosModules.openssh
       self.nixosModules.no-sleep
+      self.nixosModules.pipewire
 
       inputs.stylix.nixosModules.stylix
       inputs.agenix.nixosModules.default
       inputs.home-manager.nixosModules.home-manager
+    ];
+
+    # agenix CLI, for editing secrets/*.age on any host.
+    environment.systemPackages = [
+      inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
 
     # Global home-manager settings (apply to every user).

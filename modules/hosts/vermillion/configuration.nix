@@ -86,10 +86,12 @@
       dockerCompat = true;
       defaultNetwork.settings = { dns_enabled = true; };
     };
+    users.users.swinchen.extraGroups = [ "podman" ];
 
     # ── System Packages ───────────────────────────────────────────────────
+    # (agenix comes from modules/common; podman from virtualisation.podman;
+    # swayidle is referenced by store path in swayidle-dpms above.)
     environment.systemPackages = with pkgs; [
-      inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
       sshuttle
       libsmbios
       lm_sensors
@@ -103,12 +105,10 @@
       pciutils
       swaylock
       mako
-      swayidle
-      libinput
+      libinput # CLI used by libinput-gestures
       libinput-gestures
       wmctrl
       devenv
-      podman
       podman-tui
     ];
 

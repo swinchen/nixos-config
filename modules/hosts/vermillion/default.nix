@@ -3,8 +3,7 @@
     modules = [
       self.nixosModules.vermillionConfiguration
       self.nixosModules.common
-      self.nixosModules.pipewire
-      self.nixosModules.swinchen
+      self.nixosModules.swinchen-desktop
 
       inputs.nix-index-database.nixosModules.nix-index
     ];

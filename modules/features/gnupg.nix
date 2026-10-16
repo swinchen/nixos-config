@@ -1,7 +1,8 @@
 { ... }: {
   # GnuPG agent with a terminal pinentry.
-  # This machine is mostly used over SSH, so passphrase prompts must appear in
-  # the calling terminal, not as a dialog on the local graphical session.
+  # Hosts are often used over SSH, so passphrase prompts must appear in the
+  # calling terminal, not as a dialog on a (possibly unattended) local
+  # graphical session.
   flake.nixosModules.gnupg = { pkgs, ... }: {
     programs.gnupg.agent = {
       enable = true; # installs gnupg + gpg-agent systemd user service

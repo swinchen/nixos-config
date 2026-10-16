@@ -1,0 +1,7 @@
+# nix build outputs
+result
+result-*
+
+# ad-hoc journal dumps
+log.dump
+*.log
