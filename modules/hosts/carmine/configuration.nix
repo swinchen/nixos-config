@@ -8,14 +8,12 @@
     # ── Hostname ──────────────────────────────────────────────────────────
     networking.hostName = "carmine";
 
-    # ── Hardware ──────────────────────────────────────────────────────────
-    hardware.graphics.enable = true;
-    hardware.graphics.enable32Bit = true;
+    # Headless media server: no display manager or desktop environment.
+    # Managed over SSH / Tailscale; services are reached via their web UIs.
 
-    # ── Display & Desktop ─────────────────────────────────────────────────
-    services.xserver.enable = true;
-    services.displayManager.gdm.enable = true;
-    services.desktopManager.gnome.enable = true;
+    # ── Hardware ──────────────────────────────────────────────────────────
+    # Kept for GPU video decode/encode (e.g. Jellyfin transcoding).
+    hardware.graphics.enable = true;
 
     # ── Media Services ────────────────────────────────────────────────────
     users.groups.mediapc = { };

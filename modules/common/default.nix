@@ -9,7 +9,6 @@
       self.nixosModules.networking
       self.nixosModules.openssh
       self.nixosModules.no-sleep
-      self.nixosModules.pipewire
 
       inputs.stylix.nixosModules.stylix
       inputs.agenix.nixosModules.default
