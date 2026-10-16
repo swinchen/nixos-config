@@ -44,15 +44,17 @@
       systemd.enable = true;
     };
 
-    # ── Screen blanking (greeter + user session) ──────────────────────────
-    # swayidle as a systemd *user* service — automatically started for
-    # every graphical session (including the greeter's).  Uses
-    # wlopm (wlr-output-power-management) which works on any
-    # wlroots-based compositor including niri and greeter sessions.
+    # ── Screen blanking (user session) ────────────────────────────────────
+    # swayidle as a systemd *user* service, started with the graphical
+    # session.  Uses wlopm (wlr-output-power-management), which niri supports.
     systemd.user.services.swayidle-dpms = {
       description = "Idle DPMS screen-off";
       wantedBy = [ "graphical-session.target" ];
       partOf = [ "graphical-session.target" ];
+      # Order after the session target so WAYLAND_DISPLAY has been imported
+      # into the user manager before swayidle tries to connect.
+      after = [ "graphical-session.target" ];
+      unitConfig.ConditionEnvironment = "WAYLAND_DISPLAY";
       serviceConfig = {
         Type = "simple";
         Restart = "on-failure";
@@ -104,6 +106,7 @@
       ripgrep
       pciutils
       swaylock
+      xwayland-satellite # X11 support for niri (Steam, etc.)
       mako
       libinput # CLI used by libinput-gestures
       libinput-gestures

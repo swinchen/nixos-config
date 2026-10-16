@@ -1,7 +1,6 @@
 { ... }: {
   flake.homeModules.alacritty = { ... }: {
-    # Managed by home-manager so stylix can theme it (colors + fonts come
-    # from stylix; see stylix.fonts in modules/users/swinchen/home.nix).
+    # Managed by home-manager so stylix can theme it.
     programs.alacritty = {
       enable = true;
       settings = {

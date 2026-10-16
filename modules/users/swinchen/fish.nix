@@ -19,8 +19,7 @@
       # Other fish hooks come from elsewhere: direnv from the NixOS
       # `programs.direnv` module (where enabled), zoxide from its home-manager
       # module, starship from features/starship.nix, GPG_TTY from
-      # features/gnupg.nix. ssh-agent is provided by gcr-ssh-agent
-      # (enabled with gnome-keyring).
+      # features/gnupg.nix.
       interactiveShellInit = ''
         set fish_greeting
         set fish_prompt_pwd_dir_length 0

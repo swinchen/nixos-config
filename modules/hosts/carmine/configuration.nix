@@ -22,6 +22,8 @@
       isSystemUser = true;
       description = "Media PC Services";
       group = "mediapc";
+      # Access to /dev/dri for Jellyfin hardware transcoding.
+      extraGroups = [ "video" "render" ];
     };
 
     services.tailscale = {

@@ -11,9 +11,6 @@
       # curses always prompts on $GPG_TTY, regardless of WAYLAND_DISPLAY etc.
       pinentryPackage = pkgs.pinentry-curses;
 
-      # enableSSHSupport is intentionally left off: ssh-agent is provided by
-      # gcr-ssh-agent (gnome-keyring), see fish.nix.
-
       # Cache passphrases for a working day so e.g. neomutt's OAuth2 token
       # refreshes don't keep prompting (defaults: 600s / 7200s).
       settings = {

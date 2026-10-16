@@ -25,6 +25,12 @@
         emoji.name = "CommitMono Nerd Font";
       };
       fonts.sizes.terminal = 12;
+      # Without a cursor theme niri falls back to a missing "default" theme.
+      cursor = {
+        package = pkgs.bibata-cursors;
+        name = "Bibata-Modern-Classic";
+        size = 24;
+      };
       base16Scheme = "${pkgs.base16-schemes}/share/themes/onedark.yaml";
       # rofi isn't used (noctalia provides the launcher); this target only
       # emits a deprecation warning.
