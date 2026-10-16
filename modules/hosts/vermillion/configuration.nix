@@ -113,6 +113,7 @@
       wmctrl
       devenv
       podman-tui
+      wl-clipboard-rs
     ];
 
     # ── State Version ─────────────────────────────────────────────────────
