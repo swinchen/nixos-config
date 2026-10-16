@@ -24,6 +24,7 @@
       teams-for-linux
       godot
       pavucontrol
+      tuios
     ];
   };
 }
