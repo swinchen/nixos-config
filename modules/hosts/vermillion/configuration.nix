@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.nixosModules.vermillionConfiguration = { pkgs, ... }: {
+  flake.nixosModules.vermillionConfiguration = { config, pkgs, ... }: {
 
     imports = [
       ./_hardware-configuration.nix
@@ -46,7 +46,10 @@
 
     # ── Screen blanking (user session) ────────────────────────────────────
     # swayidle as a systemd *user* service, started with the graphical
-    # session.  Uses wlopm (wlr-output-power-management), which niri supports.
+    # session.  niri does NOT implement wlr-output-power-management-v1, so
+    # wlopm can't be used; drive DPMS through niri's IPC instead (needs
+    # NIRI_SOCKET, which niri imports into the user manager).  niri also
+    # powers monitors back on by itself on input; the resume is a fallback.
     systemd.user.services.swayidle-dpms = {
       description = "Idle DPMS screen-off";
       wantedBy = [ "graphical-session.target" ];
@@ -61,8 +64,8 @@
         RestartSec = 5;
         ExecStart = builtins.concatStringsSep " " [
           "${pkgs.swayidle}/bin/swayidle -w"
-          "timeout 300 '${pkgs.wlopm}/bin/wlopm --off \"*\"'"
-          "resume '${pkgs.wlopm}/bin/wlopm --on \"*\"'"
+          "timeout 300 '${config.programs.niri.package}/bin/niri msg action power-off-monitors'"
+          "resume '${config.programs.niri.package}/bin/niri msg action power-on-monitors'"
         ];
       };
     };
