@@ -31,6 +31,20 @@
       group = "mediapc";
     };
 
+    services.tailscale = {
+      enable = true;
+    };
+  
+    services.audiobookshelf = {
+      enable = true;
+      host = "0.0.0.0";
+      port = 8000;
+      user = "mediapc";
+      group = "mediapc";
+      dataDir = "audiobookshelf";
+      openFirewall = true;
+    };
+
     age.secrets.sabnzbd = {
       file = ../../../secrets/sabnzbd.age;
       owner = "mediapc";
