@@ -90,6 +90,7 @@
     # ── System Packages ───────────────────────────────────────────────────
     environment.systemPackages = with pkgs; [
       inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+      sshuttle
       libsmbios
       lm_sensors
       stress-ng
