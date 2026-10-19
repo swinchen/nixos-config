@@ -6,9 +6,7 @@
 
     home-manager.users.swinchen.imports = with self.homeModules; [
       alacritty
-      kitty
       ghostty
-      wezterm
 
       swinchen-stylix
       swinchen-desktop-packages
