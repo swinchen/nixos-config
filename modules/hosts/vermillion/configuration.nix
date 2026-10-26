@@ -117,6 +117,7 @@
       devenv
       podman-tui
       wl-clipboard-rs
+      feh
     ];
 
     # ── State Version ─────────────────────────────────────────────────────
