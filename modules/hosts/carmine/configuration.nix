@@ -300,6 +300,11 @@
       openFirewall = true;
     };
 
+    # ── System Packages ───────────────────────────────────────────────────
+    environment.systemPackages = with pkgs; [
+      amdgpu_top
+    ];
+
     # ── State Version ─────────────────────────────────────────────────────
     system.stateVersion = "25.11";
   };
