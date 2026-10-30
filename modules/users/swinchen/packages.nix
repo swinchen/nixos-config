@@ -26,7 +26,7 @@
       brave
       flameshot
       lapce
-      # protonmail-bridge-gui  # TODO: broken upstream (breakpad build failure)
+      protonmail-bridge-gui
       thunderbird
       geary
       teams-for-linux
