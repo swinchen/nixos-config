@@ -28,6 +28,7 @@
 
     services.tailscale = {
       enable = true;
+      useRoutingFeatures = "server";
     };
   
     services.audiobookshelf = {
