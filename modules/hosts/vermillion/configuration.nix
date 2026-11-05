@@ -16,6 +16,28 @@
     hardware.opentabletdriver.daemon.enable = true;
     hardware.bluetooth.enable = true;
 
+    # ── NVIDIA (PRIME offload) ────────────────────────────────────────────
+    # Intel iGPU drives the display; the T600 is powered on on demand.
+    # Run something on the dGPU with `nvidia-offload <cmd>`
+    # (Steam launch options: `nvidia-offload %command%`).
+    hardware.graphics.enable = true;
+    services.xserver.videoDrivers = [ "nvidia" ]; # also applies on Wayland/niri
+
+    hardware.nvidia = {
+      open = true; # T600 is Turing, supported by the open kernel modules
+      modesetting.enable = true;
+      powerManagement.enable = true;
+      powerManagement.finegrained = true; # power the dGPU off when idle
+      nvidiaSettings = true;
+      package = config.boot.kernelPackages.nvidiaPackages.stable;
+      prime = {
+        offload.enable = true;
+        offload.enableOffloadCmd = true;
+        intelBusId = "PCI:0:2:0";
+        nvidiaBusId = "PCI:1:0:0";
+      };
+    };
+
     # environment.enableAllTerminfo = true;  # TODO: broken upstream (rxvt-unicode fails with GCC 16)
 
     # ── Power & Thermal ───────────────────────────────────────────────────
@@ -89,6 +111,7 @@
     virtualisation.podman = {
       enable = true;
       dockerCompat = true;
+      dockerSocket.enable = true;
       defaultNetwork.settings = { dns_enabled = true; };
     };
     users.users.swinchen.extraGroups = [ "podman" ];
@@ -118,6 +141,8 @@
       podman-tui
       wl-clipboard-rs
       feh
+      distrobox
+      distrobox-tui
     ];
 
     # ── State Version ─────────────────────────────────────────────────────
