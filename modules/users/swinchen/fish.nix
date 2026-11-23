@@ -38,6 +38,31 @@
           body = ''sed -i "$argv[1]d" "$HOME/.ssh/known_hosts"'';
         };
 
+        git-review = {
+          description = "Review branch changes in helix, allowing to use motion keys/search";
+          argumentNames = [ "branch" "base" ];
+          body = ''
+            set -q base[1]; or set base main
+
+            # Refuse to run with uncommitted changes to tracked files
+            git update-index -q --refresh
+            if not git diff-index --quiet HEAD --
+                echo "review: uncommitted changes; commit or stash first" >&2
+                return 1
+            end
+
+            set mb (git merge-base $base $branch); or return
+            set files (git diff --name-only --diff-filter=d $mb $branch); or return
+
+            git switch --detach $branch; or return
+            git reset -q $mb
+            hx $files
+
+            git reset -q --hard $branch
+            git switch -
+          '';
+        };
+
         git-clean-branches = {
           description = "Delete all fully merged local and remote branches";
           body = ''
