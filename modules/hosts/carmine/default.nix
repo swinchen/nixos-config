@@ -4,6 +4,7 @@
       self.nixosModules.carmineConfiguration
       self.nixosModules.common
       self.nixosModules.swinchen
+      self.nixosModules.esp-udev
     ];
   };
 }
